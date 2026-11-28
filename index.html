@@ -94,7 +94,10 @@ svg{display:block}
 .tv iframe,.tv video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;object-fit:contain}
 .tv-snd{position:absolute;left:14px;bottom:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.65);color:#fff;border-radius:99px;padding:9px 14px;font-weight:700;font-size:13px;backdrop-filter:blur(6px)}
 .tv-snd svg{width:18px;height:18px}
-.tv-snd.on{background:var(--miel);color:#14110a}
+.tv-snd.on{left:auto;right:12px;bottom:12px;width:36px;height:36px;padding:0;justify-content:center;background:rgba(0,0,0,.45);opacity:.6;transition:opacity .2s}
+.tv-snd.on:hover,.tv-snd.on:focus-visible{opacity:1}
+.tv-snd.on span{display:none}
+.tv-snd.on svg{width:17px;height:17px}
 .tv-off{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:linear-gradient(135deg,#041b3f,#0B6BD3);color:#fff;font-weight:700}
 .tv-ph{position:absolute;inset:0;width:100%;display:grid;place-items:center;align-content:center;gap:14px;color:#fff;text-align:center;background:linear-gradient(135deg,#041b3f,#0B6BD3 70%,#2a90ff)}
 .tv-ph::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 66 0 49.5v-33L28 0l28 16.5v33zM28 66v32' fill='none' stroke='%23fff' stroke-opacity='.09' stroke-width='2'/%3E%3C/svg%3E");background-size:56px 98px}
@@ -1422,7 +1425,9 @@ function tvReal() {
 }
 function tvSonido(on) {
   const v = $("#tvv"); if (!v) return; v.muted = !on;
-  const b = $("#tvSnd"); if (b) { b.querySelector("span").textContent = on ? "Silenciar TV" : "Activar sonido"; b.classList.toggle("on", on); }
+  const b = $("#tvSnd"); if (!b) return;
+  b.classList.toggle("on", on); b.setAttribute("aria-label", on ? "Silenciar TV" : "Activar sonido de la TV");
+  b.querySelector("svg").innerHTML = on ? '<path d="M4 9v6h4l5 4V5L8 9zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/>' : '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" fill="none"/>';
 }
 const titulo = t => t.toLowerCase().replace(/(^|\s)(\S)/g, (m, a, b) => a + b.toUpperCase()).replace(/\bX(\d)/g, "x$1");
 async function datosEnVivo() {
