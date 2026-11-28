@@ -1315,7 +1315,8 @@ async function cargarEmitidas() {
   if (CFG.historial && !CFG.vistaPrevia) {
     try { const l = await (await fetch(CFG.historial, { cache: "no-store" })).json(); hist = (Array.isArray(l) ? l : []).filter(esCancion).slice(0,10); }
     catch (e) { /* si falla, queda lo último que se mostró */ }
-  } else if (hist.length) demoTick(); else demoInicial();
+  } else if (CFG.senalReal) { hist = []; }   // con la señal real no se inventan canciones
+  else if (hist.length) demoTick(); else demoInicial();
   renderEmit();
 }
 function renderEmit() {
@@ -1327,9 +1328,9 @@ function renderEmit() {
     $("#emiAll").innerHTML = hist.map(fila).join("");
   } else {
     $("#snT").textContent = p ? p.nombre : "Música Colmenar"; $("#snA").textContent = CFG.nombre + " " + CFG.frec; $("#snCv").src = TAPA;
-    $("#emi3").innerHTML = $("#emiAll").innerHTML = '<li><span class="n">♪</span><span><b>Sin datos por el momento</b></span><span></span></li>';
+    $("#emi3").innerHTML = $("#emiAll").innerHTML = '<li><span class="n">♪</span><span><b>Todavía no hay canciones registradas</b><small>Se completan solas cuando la radio envía los títulos</small></span><span></span></li>';
   }
-  const nota = CFG.vistaPrevia ? "Canciones de ejemplo: cambian solas cada 20 segundos para mostrar cómo se actualiza." : "";
+  const nota = (CFG.senalReal && !hist.length) ? "Los nombres de las canciones van a aparecer acá cuando la radio empiece a enviarlos desde Dinesat." : CFG.vistaPrevia ? "Canciones de ejemplo: cambian solas cada 20 segundos para mostrar cómo se actualiza." : "";
   $("#emiNote").textContent = nota; $("#emiNote2").textContent = nota;
   $("#plPg").textContent = a ? "♪ " + a.cancion + " – " + a.artista : (p ? p.nombre : "");
   if ("mediaSession" in navigator) { try { navigator.mediaSession.metadata = new MediaMetadata({ title: a ? a.cancion : (p ? p.nombre : CFG.nombre), artist: a ? a.artista : CFG.nombre + " " + CFG.frec, album: CFG.nombre + " " + CFG.frec, artwork: [{ src: TAPA, sizes: "400x400", type: "image/svg+xml" }] }); } catch (e) {} }
