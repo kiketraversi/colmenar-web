@@ -94,6 +94,8 @@ svg{display:block}
 .tv iframe,.tv video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;object-fit:contain}
 .tv-snd{position:absolute;left:14px;bottom:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.65);color:#fff;border-radius:99px;padding:9px 14px;font-weight:700;font-size:13px;backdrop-filter:blur(6px)}
 .tv-snd svg{width:18px;height:18px}
+.tv-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:76px;height:76px;border-radius:50%;background:var(--miel);color:#14110a;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.tv-play svg{width:34px;height:34px;margin-left:4px}
 .tv-fs{position:absolute;right:12px;bottom:12px;z-index:2;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;opacity:.75;transition:opacity .2s}
 .tv-fs:hover,.tv-fs:focus-visible{opacity:1}
 .tv-fs svg{width:18px;height:18px}
@@ -1416,25 +1418,37 @@ function armarWA() {
   const a = $("#afSend"); a.href = waLink(txt); a.innerHTML = IC.wa + "<span>Enviar por WhatsApp</span>";
 }
 function tvReal() {
-  $("#tv").innerHTML = `<video id="tvv" muted autoplay playsinline></video><button class="tv-snd" id="tvSnd" data-act="tv-snd"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>Activar sonido</span></button><button class="tv-fs" id="tvFs" data-act="tv-fs" aria-label="Ver la TV en pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><div class="tv-off" id="tvOff" hidden>La transmisión de TV no está disponible en este momento.</div>`;
+  $("#tv").innerHTML = `<video id="tvv" muted autoplay playsinline></video><button class="tv-snd" id="tvSnd" data-act="tv-snd"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>Activar sonido</span></button><button class="tv-fs" id="tvFs" data-act="tv-fs" aria-label="Ver la TV en pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button class="tv-play" id="tvPlay" data-act="tv-play" aria-label="Reanudar la TV en vivo" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button><div class="tv-off" id="tvOff" hidden>La transmisión de TV no está disponible en este momento.</div>`;
   const v = $("#tvv"), caida = () => { $("#tvOff").hidden = false; };
   const arrancar = () => { v.play().catch(() => {}); };
   if (v.canPlayType("application/vnd.apple.mpegurl")) { v.src = CFG.tvHls; v.addEventListener("loadedmetadata", arrancar); v.addEventListener("error", caida); }
   else {
     const sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js";
     sc.onload = () => { if (!window.Hls || !Hls.isSupported()) return caida();
-      const h = new Hls({ liveSyncDurationCount: 3 }); h.loadSource(CFG.tvHls); h.attachMedia(v);
+      const h = new Hls({ liveSyncDurationCount: 3 }); window.tvHlsInst = h; h.loadSource(CFG.tvHls); h.attachMedia(v);
       h.on(Hls.Events.MANIFEST_PARSED, arrancar); h.on(Hls.Events.ERROR, (e, d) => { if (d.fatal) caida(); }); };
     sc.onerror = caida; document.head.appendChild(sc);
   }
-  v.addEventListener("playing", () => { $("#tvOff").hidden = true; });
+  v.addEventListener("playing", () => { $("#tvOff").hidden = true; $("#tvPlay").hidden = true; });
+  v.addEventListener("pause", () => { setTimeout(() => { if (v.paused) $("#tvPlay").hidden = false; }, 400); });
+  v.addEventListener("webkitendfullscreen", () => setTimeout(tvReanudar, 300));   // iPhone: al cerrar el reproductor propio
   v.addEventListener("dblclick", tvPantalla);
   ["fullscreenchange","webkitfullscreenchange"].forEach(ev => document.addEventListener(ev, () => {
     const on = !!(document.fullscreenElement || document.webkitFullscreenElement), b = $("#tvFs"); if (!b) return;
     b.querySelector("svg").innerHTML = on ? '<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>' : '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>';
     b.setAttribute("aria-label", on ? "Salir de pantalla completa" : "Ver la TV en pantalla completa");
-    if (!on) { try { screen.orientation.unlock(); } catch (e) {} }
+    if (!on) { try { screen.orientation.unlock(); } catch (e) {} setTimeout(tvReanudar, 300); }
   }));
+}
+function tvReanudar() {
+  const v = $("#tvv"); if (!v) return;
+  const recargar = () => {   // volver al directo si el video quedó trabado
+    if (window.tvHlsInst) { try { window.tvHlsInst.stopLoad(); window.tvHlsInst.startLoad(-1); } catch (e) {} }
+    else if (v.canPlayType("application/vnd.apple.mpegurl")) { v.src = CFG.tvHls; v.load(); }
+    v.play().catch(() => { $("#tvPlay").hidden = false; });
+  };
+  const p = v.play();
+  if (p) p.then(() => setTimeout(() => { if (v.paused || v.readyState < 3) recargar(); }, 1500)).catch(() => recargar());
 }
 function tvPantalla() {
   const box = $("#tv"), v = $("#tvv");
@@ -1521,6 +1535,7 @@ document.addEventListener("click", e => {
   else if (a === "zk-prev") zkMover(-1);
   else if (a === "zk-next") zkMover(1);
   else if (a === "tv-fs") tvPantalla();
+  else if (a === "tv-play") { $("#tvPlay").hidden = true; tvReanudar(); }
   else if (a === "tv-snd") { const v = $("#tvv"); const on = v && v.muted; tvSonido(on); if (on && playing) { parar(); toast("Pausamos la radio para que escuches la TV."); } }
   else if (a === "tv") toast("En la web publicada acá se reproduce la TV en vivo del estudio.");
   else if (a === "var") { $("#hd").className = "hd " + b.dataset.v; $$("[data-act=var]").forEach(x=>x.classList.toggle("on", x===b)); }
