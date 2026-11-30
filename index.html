@@ -473,7 +473,7 @@ a.grp-c:hover{transform:translateY(-3px);color:#14161c}
 </head>
 <body>
 <header class="hd" id="hd">
- <div class="hd-top"><div class="wrap"><div class="soc" id="soc1"></div><div>Villarrica, Guairá · Paraguay</div></div></div>
+ <div class="hd-top"><div class="wrap"><div class="soc" id="soc1"></div><div>La Colmena · Paraguay</div></div></div>
  <div class="hd-main"><div class="wrap">
   <button class="ib menu-btn" data-act="menu" aria-label="Abrir menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <div class="date" id="fecha"></div>
@@ -705,7 +705,7 @@ a.grp-c:hover{transform:translateY(-3px);color:#14161c}
    <div class="ttl-row"><h2 class="ttl">El clima de hoy</h2></div>
    <div class="grid">
     <section class="card wx" aria-label="Clima">
-     <div class="card-h"><h3>Villarrica y La Colmena</h3><small id="wxAct"></small></div>
+     <div class="card-h"><h3>La Colmena y Villarrica</h3><small id="wxAct"></small></div>
      <div class="wx-cities" id="wxCities"></div>
      <div class="doc" id="docBox"></div>
     </section>
@@ -784,7 +784,7 @@ a.grp-c:hover{transform:translateY(-3px);color:#14161c}
   <div class="ad-hero band"><div class="wrap">
    <small class="k" id="adLive"></small>
    <h1 id="adTtl"></h1>
-   <p>Radio Colmenar 92.5 FM transmite las 24 horas desde Villarrica por FM y se escucha en todo el mundo por internet, la app y la TV del estudio. Estos son números reales de la radio, no estimaciones.</p>
+   <p>Radio Colmenar 92.5 FM transmite las 24 horas desde La Colmena por FM y se escucha en todo el mundo por internet, la app y la TV del estudio. Estos son números reales de la radio, no estimaciones.</p>
    <div class="kpis" id="adKpis"></div>
    <p class="note" style="color:#b7c8e2" id="adNote"></p>
   </div></div>
@@ -1201,8 +1201,8 @@ const CFG = {
   clima: {   // en el tema se actualiza solo (Open-Meteo, gratis)
     act: "2026-11-29T21:15",
     ciudades: [
-      { n:"Villarrica", lat:-25.75, lon:-56.433, t:26.4, st:29.8, hum:77, cod:3, max:31.6, min:20.9, ll:31 },
-      { n:"La Colmena", lat:-25.886, lon:-56.841, t:25.3, st:28.0, hum:76, cod:1, max:31.0, min:21.1, ll:69 }
+      { n:"La Colmena", lat:-25.886, lon:-56.841, t:25.3, st:28.0, hum:76, cod:1, max:31.0, min:21.1, ll:69 },
+      { n:"Villarrica", lat:-25.75, lon:-56.433, t:26.4, st:29.8, hum:77, cod:3, max:31.6, min:20.9, ll:31 }
     ],
     patrocina: { n:"Dra. Luz Mabel Leiva", esp:"Dermatóloga", foto:"dra.png", lugares:["Villarrica (Centro Médico Guaireño)","Caaguazú (Sanatorio Privado del Este)"] }
   },
@@ -1219,7 +1219,7 @@ const CFG = {
   statsUrl: "https://server5.hostipy.com:8018/stats?sid=1&json=1",
   vistaPrevia: true,     // en la web publicada va en false
   whatsapp: "595982105080",
-  comercial: { tels: ["+595 981 944 026"], admin: "", mail: "info@radiocolmenar.com.py", direccion: "Villarrica, Guairá · Paraguay" },
+  comercial: { tels: ["+595 981 944 026"], admin: "", mail: "info@radiocolmenar.com.py", direccion: "La Colmena · Paraguay" },
   redes: { instagram: "https://www.instagram.com/radiocolmenarfm925/", facebook: "https://www.facebook.com/profile.php?id=100063648177281", x: "https://twitter.com/colmenar925" },
   prog: [
     { dias:[1,2,3,4,5], ini:"06:00", fin:"09:00", nombre:"Despertar Colmenar", con:"", desc:"Noticias, clima y música para arrancar el día." },
@@ -1240,14 +1240,11 @@ const CFG = {
   noticias: [   // cuerpo en HTML simple: <p>, <h3>, <ul><li>, <a>
     { id:"colmenar-estrena-web", cat:"Novedades", f:"2026-11-29", img:"notas/nueva-web.jpg",
       t:"Colmenar estrena web: escuchanos en vivo desde el celular",
-      res:"Nueva imagen, la radio y la TV en vivo en un solo lugar, y un reproductor que no se corta mientras navegás.",
+      res:"La radio y Colmenar TV en vivo, las noticias, el ranking y tus pedidos por WhatsApp, todo en un solo lugar.",
       cuerpo:`<p>Radio Colmenar 92.5 FM presenta su nueva página web, pensada para que nos escuches desde cualquier lugar del mundo, en el celular o en la computadora, con la radio y la TV en vivo las 24 horas.</p>
-<h3>Una imagen nueva</h3>
-<p>La web estrena la nueva línea gráfica de la radio: el azul de siempre en degradado, el amarillo miel y un fondo de hexágonos que recuerda a las celdas de un panal. Porque Colmenar es eso: una colmena de gente que escucha, participa y acompaña. El logo también se renueva, ahora en 3D y con animación.</p>
-<h3>La radio no se corta</h3>
-<p>El reproductor queda fijo abajo en todas las páginas. Podés leer las noticias, mirar la programación o pedir tu canción sin que se corte el audio. Y arriba de todo está Colmenar TV en vivo, en pantalla grande, con botón de sonido y pantalla completa.</p>
+<p>Además estrenamos nueva imagen, con un logo renovado en 3D. Y arriba de todo está Colmenar TV en vivo, en pantalla grande.</p>
 <h3>Todo en un solo lugar</h3>
-<ul><li>Qué programa está al aire y qué viene después.</li><li>Las últimas canciones emitidas y el Ranking Colmenar.</li><li>Pedí tu canción o mandá tu saludo por WhatsApp con un toque.</li><li>El clima de Villarrica y La Colmena, actualizado.</li><li>Las noticias de la radio y los medios del Grupo Guairá.</li></ul>
+<ul><li>Qué programa está al aire y qué viene después.</li><li>Las últimas canciones emitidas y el Ranking Colmenar.</li><li>Pedí tu canción o mandá tu saludo por WhatsApp con un toque.</li><li>El clima de La Colmena y Villarrica, actualizado.</li><li>Las noticias de la radio y los medios del Grupo Guairá.</li></ul>
 <h3>También en tu celular, con la app</h3>
 <p>Si preferís escucharnos con la aplicación, está gratis en <a href="https://play.google.com/store/apps/details?id=com.locucionar.radiocolmenar" target="_blank" rel="noopener">Google Play</a> para Android y en <a href="https://apps.apple.com/us/app/radio-colmenar-92-5/id6480077533" target="_blank" rel="noopener">App Store</a> para iPhone.</p>
 <h3>Para los comercios</h3>
@@ -1270,7 +1267,7 @@ const CFG = {
     { id:"colmenar-24-horas", cat:"La radio", f:"2026-11-26",
       t:"Colmenar, 24 horas de música e información",
       res:"Por la 92.5 FM, por internet, en la app y en Colmenar TV: todas las formas de escucharnos.",
-      cuerpo:`<p>Radio Colmenar 92.5 FM transmite las 24 horas con música e información para Villarrica, La Colmena y toda la zona, y por internet para los que nos escuchan desde cualquier parte del mundo.</p>
+      cuerpo:`<p>Radio Colmenar 92.5 FM transmite las 24 horas con música e información desde La Colmena para toda la zona, y por internet para los que nos escuchan desde cualquier parte del mundo.</p>
 <h3>Todas las formas de escucharnos</h3>
 <ul><li>En la radio, por la 92.5 FM.</li><li>En la web, con el reproductor en vivo.</li><li>En el celular, con la app gratis para Android y iPhone.</li><li>En Colmenar TV, la transmisión en video desde el estudio.</li></ul>
 <h3>Seguinos en las redes</h3>
