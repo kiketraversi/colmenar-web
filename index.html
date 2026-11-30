@@ -218,13 +218,17 @@ svg{display:block}
 .fmt i svg{width:22px;height:22px}
 .fmt h3{margin:4px 0 0;font-size:15px;line-height:1.25}
 .fmt p{margin:0;color:var(--mut);font-size:13px}
+.mk{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,#041b3f 0%,#0B6BD3 58%,#2a90ff 100%);border-top:3px solid var(--miel);border-bottom:3px solid var(--miel);margin:28px 0 8px}
+.mk::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 66 0 49.5v-33L28 0l28 16.5v33zM28 66v32' fill='none' stroke='%23fff' stroke-opacity='.07' stroke-width='2'/%3E%3C/svg%3E");pointer-events:none}
+.mk .wrap{position:relative}
+.mk-t{margin:0 0 24px;text-align:center;font-stretch:125%;font-weight:800;font-size:clamp(22px,3.2vw,36px);text-transform:uppercase;line-height:1.1}
+.mk-t b{color:var(--miel)}
 .mk-l{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.mk-c{display:flex;align-items:center;gap:10px;min-height:64px;padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;transition:border-color .2s,transform .2s}
-.mk-c:hover{border-color:var(--miel);transform:translateY(-2px)}
-.mk-c i{flex:none;width:14px;height:16px;background:var(--miel);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
-.mk-c span{min-width:0;font-weight:800;font-stretch:112%;font-size:15px;line-height:1.2;text-transform:uppercase;letter-spacing:.02em}
+.mk-c{display:flex;align-items:center;justify-content:center;height:96px;padding:14px 18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;backdrop-filter:blur(4px);transition:background .2s,border-color .2s,transform .2s}
+.mk-c:hover{background:rgba(255,255,255,.13);border-color:var(--miel);transform:translateY(-2px)}
+.mk-c img{max-width:100%;max-height:52px;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
 @media(max-width:900px){.mk-l{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:560px){.mk-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mk-c{min-height:54px;padding:10px 12px}.mk-c span{font-size:13px}}
+@media(max-width:560px){.mk-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mk-c{height:76px;padding:10px 12px}.mk-c img{max-height:40px}}
 .af-tel{margin:0;font-size:13px;color:var(--mut)}
 .af-tel a{color:var(--ink);font-weight:700;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -763,8 +767,8 @@ a.grp-c:hover{transform:translateY(-3px);color:#14161c}
    <div class="fmts" id="adFmts"></div>
   </div></div>
 
-  <div class="mk band" style="padding-top:0"><div class="wrap">
-   <div class="ttl-row"><h2 class="ttl">Algunas empresas que confían en nosotros</h2></div>
+  <div class="mk band"><div class="wrap">
+   <h2 class="mk-t">Algunas empresas que <b>confían en nosotros</b></h2>
    <div class="mk-l" id="mkList"></div>
   </div></div>
 
@@ -1178,7 +1182,7 @@ const CFG = {
   audiencia: {   // en el tema se leen en vivo del servidor de streaming (Shoutcast)
     act: "2026-11-27T18:25", oyentes: 116, pico: 303, tope: 380, promedioSeg: 3997, facebook: 65734
   },
-  marcas: [   // clientes que confían en la radio
+  marcas: [   // logos en blanco en marcas/ (PNG transparente)
     { n:"Punto Farma", f:"puntofarma" }, { n:"Lactolanda", f:"lactolanda" }, { n:"Alex S.A.", f:"alex" },
     { n:"Selecta", f:"selecta" }, { n:"Indufar", f:"indufar" }, { n:"Arcoiris", f:"arcoiris" },
     { n:"Fortín", f:"fortin" }, { n:"Aseguradora del Este", f:"aseguradora" }, { n:"Coopeduc", f:"coopeduc" }, { n:"Toyotoshi", f:"toyotoshi" }
@@ -1431,7 +1435,7 @@ function renderPublicidad() {
     ["fb","Publicación en redes sociales",`Tu marca en Facebook, donde la radio tiene ${miles(a.facebook)} seguidores, y en Instagram.`],
   ];
   $("#adFmts").innerHTML = F.map(f=>`<article class="fmt"><i>${AD_IC[f[0]]}</i><h3>${esc(f[1])}</h3><p>${esc(f[2])}</p></article>`).join("");
-  $("#mkList").innerHTML = CFG.marcas.map(m=>`<div class="mk-c"><i aria-hidden="true"></i><span>${esc(m.n)}</span></div>`).join("");
+  $("#mkList").innerHTML = CFG.marcas.map(m=>`<div class="mk-c"><img src="marcas/${esc(m.f)}.png" alt="${esc(m.n)}" title="${esc(m.n)}" loading="lazy"></div>`).join("");
   const tp = CFG.comercial.tels[0] || ""; $("#afTel").textContent = tp.replace(/^\+595 /,"0"); $("#afTel").href = "tel:" + tp.replace(/\s/g,"");
   armarWA();
 }
