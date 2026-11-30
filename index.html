@@ -218,12 +218,13 @@ svg{display:block}
 .fmt i svg{width:22px;height:22px}
 .fmt h3{margin:4px 0 0;font-size:15px;line-height:1.25}
 .fmt p{margin:0;color:var(--mut);font-size:13px}
-.mk{background:#f3f4f6;color:#1d2433}
-.mk-t{margin:0 0 22px;text-align:center;font-stretch:125%;font-weight:800;font-size:clamp(18px,2.4vw,26px);text-transform:uppercase;color:var(--az);line-height:1.15}
-.mk-l{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 28px;align-items:center;justify-items:center}
-.mk-l img{max-width:min(170px,100%);max-height:54px;width:auto;height:auto;object-fit:contain;opacity:.85}
+.mk-l{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.mk-c{display:flex;align-items:center;gap:10px;min-height:64px;padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;transition:border-color .2s,transform .2s}
+.mk-c:hover{border-color:var(--miel);transform:translateY(-2px)}
+.mk-c i{flex:none;width:14px;height:16px;background:var(--miel);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.mk-c span{min-width:0;font-weight:800;font-stretch:112%;font-size:15px;line-height:1.2;text-transform:uppercase;letter-spacing:.02em}
 @media(max-width:900px){.mk-l{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:560px){.mk-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.mk-l img{max-height:44px}}
+@media(max-width:560px){.mk-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mk-c{min-height:54px;padding:10px 12px}.mk-c span{font-size:13px}}
 .af-tel{margin:0;font-size:13px;color:var(--mut)}
 .af-tel a{color:var(--ink);font-weight:700;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -387,11 +388,6 @@ a.grp-c:hover{transform:translateY(-3px);color:#14161c}
 .full-in p{margin:0;color:#d6d9e0;font-size:14px}
 .full .ctl{margin-top:8px;gap:18px}
 .full .pbtn{width:68px;height:68px;background:var(--miel);color:#14110a}
-.prevctl{position:fixed;left:12px;bottom:calc(var(--pl) + 12px);z-index:45;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-.varsw{display:flex;align-items:center;gap:4px;background:rgba(20,22,28,.95);border:1px solid var(--line);border-radius:99px;padding:4px 4px 4px 12px;font-size:11px;color:var(--mut);box-shadow:0 8px 24px rgba(0,0,0,.4)}
-.varsw button{border-radius:99px;padding:6px 10px;font-size:11px;font-weight:700;color:var(--ink);min-height:30px}
-.varsw button.on{background:var(--miel);color:#14110a}
-@media(max-width:700px){.prevctl{left:8px;right:8px;align-items:stretch}.varsw{justify-content:center}}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--pl) + 14px);z-index:80;background:#fff;color:#111;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;width:max-content;max-width:min(92vw,460px);box-shadow:0 10px 30px rgba(0,0,0,.4)}
 @media(max-width:900px){
  .hero .wrap{grid-template-columns:minmax(0,1fr)}
@@ -676,10 +672,10 @@ a.grp-c:hover{transform:translateY(-3px);color:#14161c}
   </div>
 
   <div class="hoyv band"><div class="wrap">
-   <div class="ttl-row"><h2 class="ttl">Hoy en Villarrica</h2></div>
+   <div class="ttl-row"><h2 class="ttl">El clima de hoy</h2></div>
    <div class="grid">
     <section class="card wx" aria-label="Clima">
-     <div class="card-h"><h3>Clima</h3><small id="wxAct"></small></div>
+     <div class="card-h"><h3>Villarrica y La Colmena</h3><small id="wxAct"></small></div>
      <div class="wx-cities" id="wxCities"></div>
      <div class="doc" id="docBox"></div>
     </section>
@@ -767,8 +763,8 @@ a.grp-c:hover{transform:translateY(-3px);color:#14161c}
    <div class="fmts" id="adFmts"></div>
   </div></div>
 
-  <div class="mk band"><div class="wrap">
-   <h2 class="mk-t">Algunas empresas que confían en nosotros</h2>
+  <div class="mk band" style="padding-top:0"><div class="wrap">
+   <div class="ttl-row"><h2 class="ttl">Algunas empresas que confían en nosotros</h2></div>
    <div class="mk-l" id="mkList"></div>
   </div></div>
 
@@ -824,7 +820,7 @@ a.grp-c:hover{transform:translateY(-3px);color:#14161c}
  </div>
 </div>
 
-<div class="prevctl" id="varsw"><div class="varsw" role="group" aria-label="Logo">Logo:<button data-act="logo" data-v="3d">3D</button><button class="on" data-act="logo" data-v="3ds">3D sin barrido</button><button data-act="logo" data-v="p3d">Plano en 3D</button><button data-act="logo" data-v="flat">Plano</button><button data-act="logo-replay" aria-label="Repetir animación">↻</button><button data-act="var-x" aria-label="Ocultar selector" style="padding:6px 8px">✕</button></div></div>
+
 <div class="toast" id="toast" hidden role="status"></div>
 <audio id="au" preload="none"></audio>
 
@@ -1182,9 +1178,9 @@ const CFG = {
   audiencia: {   // en el tema se leen en vivo del servidor de streaming (Shoutcast)
     act: "2026-11-27T18:25", oyentes: 116, pico: 303, tope: 380, promedioSeg: 3997, facebook: 65734
   },
-  marcas: [   // logos en marcas/ (escala de grises)
-    { n:"Punto Farma", f:"puntofarma" }, { n:"Lácteos Lactolanda", f:"lactolanda" }, { n:"Alex S.A.", f:"alex" },
-    { n:"Selecta", f:"selecta" }, { n:"Laboratorios Indufar", f:"indufar" }, { n:"Arcoiris", f:"arcoiris" },
+  marcas: [   // clientes que confían en la radio
+    { n:"Punto Farma", f:"puntofarma" }, { n:"Lactolanda", f:"lactolanda" }, { n:"Alex S.A.", f:"alex" },
+    { n:"Selecta", f:"selecta" }, { n:"Indufar", f:"indufar" }, { n:"Arcoiris", f:"arcoiris" },
     { n:"Fortín", f:"fortin" }, { n:"Aseguradora del Este", f:"aseguradora" }, { n:"Coopeduc", f:"coopeduc" }, { n:"Toyotoshi", f:"toyotoshi" }
   ],
   senalReal: true,     // true en la web publicada: TV y radio con la señal real, clima, oyentes y Zaik en vivo
@@ -1192,7 +1188,7 @@ const CFG = {
   statsUrl: "https://server5.hostipy.com:8018/stats?sid=1&json=1",
   vistaPrevia: true,     // en la web publicada va en false
   whatsapp: "595982105080",
-  comercial: { tels: ["+595 981 944 026"], admin: "+595 541 43950", mail: "", direccion: "Villarrica, Guairá · Paraguay" },
+  comercial: { tels: ["+595 981 944 026"], admin: "", mail: "info@radiocolmenar.com.py", direccion: "Villarrica, Guairá · Paraguay" },
   redes: { instagram: "https://www.instagram.com/radiocolmenarfm925/", facebook: "https://www.facebook.com/profile.php?id=100063648177281", x: "https://twitter.com/colmenar925" },
   prog: [
     { dias:[1,2,3,4,5], ini:"06:00", fin:"09:00", nombre:"Despertar Colmenar", con:"", desc:"Noticias, clima y música para arrancar el día." },
@@ -1267,7 +1263,7 @@ function arte(i) {
   return "data:image/svg+xml," + encodeURIComponent(svg);
 }
 const fechaTxt = f => new Date(f+"T12:00:00").toLocaleDateString("es-PY",{day:"numeric",month:"long",year:"numeric"});
-const waTxt = n => n.replace(/^595(\d{3})(\d{3})(\d{3})$/,'+595 $1 $2 $3');
+const waTxt = n => n.replace(/^595(\d{3})(\d{2})(\d{2})(\d{2})$/,'0$1 $2 $3 $4');   // como se lee al aire: 0982 10 50 80
 const waLink = txt => CFG.whatsapp ? `https://wa.me/${CFG.whatsapp}${txt?"?text="+encodeURIComponent(txt):""}` : "#contacto";
 const TAPA = tapa();
 const EMBLEMA = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><radialGradient id="e" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#5ea3f2"/><stop offset=".55" stop-color="#2d72d8"/><stop offset="1" stop-color="#1c56b8"/></radialGradient></defs><circle cx="60" cy="60" r="58" fill="#0a0b0f"/><circle cx="60" cy="60" r="54" fill="url(#e)"/><circle cx="60" cy="60" r="47" fill="none" stroke="#fff" stroke-width="4"/><path d="M48 38l30-6.5v38.5a10 8 0 1 1-5.2-6.9V45.5l-19.6 4.2v28.8a10 8 0 1 1-5.2-6.9z" fill="#fff"/></svg>');
@@ -1291,7 +1287,7 @@ function renderEstructura() {
   $("#nwAll").innerHTML = CFG.noticias.map(nw).join("");
   const c = CFG.comercial;
   const tels = c.tels.length ? c.tels.map(t=>`<p><a href="tel:${esc(t.replace(/\s/g,""))}">${esc(t)}</a></p>`).join("") : "<p>Teléfonos a completar</p>";
-  $("#ctList").innerHTML = `<div class="ct-c"><h3>WhatsApp de la radio</h3>${CFG.whatsapp?`<p><a href="${waLink()}" target="_blank" rel="noopener">${esc(waTxt(CFG.whatsapp))}</a></p>`:"<p>Número a completar</p>"}<p>Saludos, pedidos de canciones y avisos.</p></div><div class="ct-c"><h3>Publicidad</h3>${tels}${c.admin?`<p>Administración: <a href="tel:${esc(c.admin.replace(/\s/g,""))}">${esc(c.admin)}</a></p>`:""}<p>${c.mail?`<a href="mailto:${esc(c.mail)}">${esc(c.mail)}</a>`:"Correo a completar"}</p></div><div class="ct-c"><h3>Dónde estamos</h3><p>${esc(c.direccion)}</p><p>${esc(CFG.nombre)} · ${esc(CFG.frec)}</p></div>`;
+  $("#ctList").innerHTML = `<div class="ct-c"><h3>WhatsApp de la radio</h3>${CFG.whatsapp?`<p><a href="${waLink()}" target="_blank" rel="noopener">${esc(waTxt(CFG.whatsapp))}</a></p>`:"<p>Número a completar</p>"}<p>Saludos, pedidos de canciones y avisos.</p></div><div class="ct-c"><h3>Publicidad y correo</h3>${tels}${c.admin?`<p>Administración: <a href="tel:${esc(c.admin.replace(/\s/g,""))}">${esc(c.admin)}</a></p>`:""}<p>${c.mail?`<a href="mailto:${esc(c.mail)}">${esc(c.mail)}</a>`:"Correo a completar"}</p></div><div class="ct-c"><h3>Dónde estamos</h3><p>${esc(c.direccion)}</p><p>${esc(CFG.nombre)} · ${esc(CFG.frec)}</p></div>`;
   const tel1 = c.tels[0], tel2 = c.tels[1];
   $("#ftCols").innerHTML = `<div><h4>WhatsApp de la radio:</h4><p>${CFG.whatsapp?`<a href="${waLink()}" target="_blank" rel="noopener">${esc(waTxt(CFG.whatsapp))}</a>`:"Número a completar"}</p></div><div><h4>Publicidad:</h4><p>${tel1?`<a href="tel:${esc(tel1.replace(/\s/g,""))}">${esc(tel1)}</a>`:"Teléfono a completar"}</p><p><a href="#publicidad" style="color:var(--miel);font-weight:700">Anunciá con nosotros →</a></p>${c.admin?`<p style="margin-top:6px">Administración: <a href="tel:${esc(c.admin.replace(/\s/g,""))}">${esc(c.admin)}</a></p>`:""}</div><div><h4>E-mail:</h4><p>${c.mail?`<a href="mailto:${esc(c.mail)}">${esc(c.mail)}</a>`:"Correo a completar"}</p></div><div><h4>Dirección:</h4><p>${esc(c.direccion)}</p></div>`;
   $("#grpList").innerHTML = CFG.grupo.map(g=> g.url ? `<a class="grp-c" href="${esc(g.url)}" target="_blank" rel="noopener"><img src="${esc(g.logo)}" alt="${esc(g.n)}"><div><b>${esc(g.n)}</b><span>Visitar su web ↗</span></div></a>` : `<div class="grp-c"><img src="${esc(g.logo)}" alt="${esc(g.n)}"><div><b>${esc(g.n)}</b><span class="nw">En el dial</span></div></div>`).join("");
@@ -1435,7 +1431,7 @@ function renderPublicidad() {
     ["fb","Publicación en redes sociales",`Tu marca en Facebook, donde la radio tiene ${miles(a.facebook)} seguidores, y en Instagram.`],
   ];
   $("#adFmts").innerHTML = F.map(f=>`<article class="fmt"><i>${AD_IC[f[0]]}</i><h3>${esc(f[1])}</h3><p>${esc(f[2])}</p></article>`).join("");
-  $("#mkList").innerHTML = CFG.marcas.map(m=>`<img src="marcas/${esc(m.f)}.png" alt="${esc(m.n)}" title="${esc(m.n)}" loading="lazy">`).join("");
+  $("#mkList").innerHTML = CFG.marcas.map(m=>`<div class="mk-c"><i aria-hidden="true"></i><span>${esc(m.n)}</span></div>`).join("");
   const tp = CFG.comercial.tels[0] || ""; $("#afTel").textContent = tp.replace(/^\+595 /,"0"); $("#afTel").href = "tel:" + tp.replace(/\s/g,"");
   armarWA();
 }
@@ -1568,7 +1564,6 @@ document.addEventListener("click", e => {
   else if (a === "tv") toast("En la web publicada acá se reproduce la TV en vivo del estudio.");
   else if (a === "logo") { logoVariante(b.dataset.v); $$("[data-act=logo]").forEach(x=>x.classList.toggle("on", x===b)); }
   else if (a === "logo-replay") logoPlay($(".lg-3d").hidden ? "flat" : "3d");
-  else if (a === "var-x") $("#varsw").hidden = true;
   else if (a === "pg-dia") { pgDia = +b.dataset.d; renderProg(); }
   else if (a === "rk-prev" || a === "rk-next") { const r = $("#rkHome"); r.scrollBy({ left: (a === "rk-next" ? 1 : -1) * r.clientWidth * .8, behavior: "smooth" }); }
 });
@@ -1603,7 +1598,7 @@ $("#adForm").addEventListener("submit", e => e.preventDefault());
 { const r = $("#zkRow"); ["mouseenter","focusin","touchstart"].forEach(ev=>r.addEventListener(ev,()=>zkPausa=true,{passive:true})); ["mouseleave","focusout"].forEach(ev=>r.addEventListener(ev,()=>zkPausa=false));
   r.addEventListener("keydown", e => { if (e.key === "ArrowRight") zkMover(1); if (e.key === "ArrowLeft") zkMover(-1); });
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => { if (!zkPausa && !document.hidden && $("[data-view=inicio]") && !$("[data-view=inicio]").hidden) zkMover(1); }, 3200); }
-try { pgDia = ahora().d; renderEstructura(); try { logoVariante("3ds"); } catch (e) {} renderClima(); renderPublicidad(); renderZaik(); renderTV(); renderAhora(); cargarEmitidas(); ruta(); datosEnVivo(); }
+try { pgDia = ahora().d; renderEstructura(); try { logoVariante("3d"); } catch (e) {} renderClima(); renderPublicidad(); renderZaik(); renderTV(); renderAhora(); cargarEmitidas(); ruta(); datosEnVivo(); }
 catch (err) { document.body.insertAdjacentHTML("afterbegin", `<p style="background:#c0392b;color:#fff;padding:12px;margin:0">Error al cargar la página: ${esc(err.message)}</p>`); }
 setInterval(() => { try { renderAhora(); if (!$("[data-view=programacion]").hidden) renderProg(); } catch (e) {} }, 60000);
 setInterval(cargarEmitidas, CFG.vistaPrevia ? 20000 : 30000);
