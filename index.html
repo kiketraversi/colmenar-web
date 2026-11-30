@@ -270,6 +270,32 @@ svg{display:block}
 .nw-i h3{margin:4px 0 6px;font-size:18px;line-height:1.2;text-wrap:balance}
 .nw-i p{margin:0;color:var(--mut);font-size:12px}
 .nw-i img{width:120px;aspect-ratio:4/3;border-radius:8px;object-fit:cover}
+a.nw-i{color:inherit;text-decoration:none}
+a.nw-i:hover h3{color:var(--miel)}
+.nw-i img{object-position:top}
+.nota{max-width:760px}
+.nt-back{display:inline-block;margin-bottom:18px;color:var(--mut);font-weight:700;font-size:14px;text-decoration:none}
+.nt-back:hover{color:var(--miel)}
+.nt-cat{display:block;color:var(--miel);font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:13px}
+.nota h1{max-width:none;margin:6px 0 10px;font-size:clamp(26px,4.2vw,40px);line-height:1.12;font-stretch:112%;font-weight:800;text-wrap:balance}
+.nt-res{margin:0 0 14px;font-size:clamp(16px,2vw,19px);color:var(--mut);line-height:1.45}
+.nt-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.nt-sh{color:#14110a;background:var(--miel);font-weight:800;font-size:12px;text-transform:uppercase;padding:8px 14px;border-radius:99px;text-decoration:none;white-space:nowrap}
+.nt-img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border-radius:14px;margin:20px 0 6px}
+.nt-body{font-size:17px;line-height:1.7}
+.nt-body h3{margin:26px 0 6px;font-size:20px;font-stretch:112%;line-height:1.25}
+.nt-body p{margin:12px 0}
+.nt-body ul{margin:10px 0;padding-left:22px}
+.nt-body li{margin:6px 0}
+.nt-body li::marker{color:var(--miel)}
+.nt-body a{color:var(--miel);text-underline-offset:3px}
+.nt-mas{margin:38px 0 12px;font-size:20px;text-transform:uppercase;font-stretch:125%}
+.nt-otras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.nt-o{display:flex;flex-direction:column;gap:4px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;text-decoration:none;color:inherit}
+.nt-o:hover{border-color:var(--miel)}
+.nt-o small{color:var(--miel);font-weight:800;text-transform:uppercase;font-size:11px}
+.nt-o b{font-size:14px;line-height:1.3}
+@media(max-width:700px){.nt-otras{grid-template-columns:minmax(0,1fr)}.nt-body{font-size:16px}}
 /* cta miel */
 .cta{background:var(--miel);color:#14110a;position:relative;overflow:hidden}
 .cta::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 66 0 49.5v-33L28 0l28 16.5v33zM28 66v32' fill='none' stroke='%23000' stroke-opacity='.07' stroke-width='2'/%3E%3C/svg%3E");background-size:56px 98px}
@@ -750,8 +776,9 @@ a.grp-c:hover{transform:translateY(-3px);color:#14161c}
  <section data-view="noticias" hidden><div class="band"><div class="wrap">
   <h2 class="ttl" style="margin-bottom:8px">Noticias</h2>
   <div class="nw" id="nwAll"></div>
-  <p class="note">Notas de ejemplo.</p>
  </div></div></section>
+
+ <section data-view="nota" hidden><div class="band"><div class="wrap nota" id="nota"></div></div></section>
 
  <section data-view="publicidad" hidden>
   <div class="ad-hero band"><div class="wrap">
@@ -1210,11 +1237,46 @@ const CFG = {
     { t:"Hawái", a:"Maluma", tr:0 }, { t:"La bachata", a:"Manuel Turizo", tr:-1 },
     { t:"Tusa", a:"Karol G & Nicki Minaj", tr:1 }, { t:"Si antes te hubiera conocido", a:"Karol G", tr:-3 }
   ],
-  noticias: [
-    { cat:"La radio", t:"Arranca la nueva grilla de fin de año en Colmenar", f:"2026-11-24" },
-    { cat:"Música", t:"Domingo paraguayo: polcas y guaranias toda la mañana", f:"2026-11-22" },
-    { cat:"Comunidad", t:"Ahora podés pedir tu canción por WhatsApp", f:"2026-11-20" },
-    { cat:"Villarrica", t:"Colmenar estrena web: escuchanos en vivo desde el celular", f:"2026-11-18" }
+  noticias: [   // cuerpo en HTML simple: <p>, <h3>, <ul><li>, <a>
+    { id:"colmenar-estrena-web", cat:"Novedades", f:"2026-11-29", img:"notas/nueva-web.jpg",
+      t:"Colmenar estrena web: escuchanos en vivo desde el celular",
+      res:"Nueva imagen, la radio y la TV en vivo en un solo lugar, y un reproductor que no se corta mientras navegás.",
+      cuerpo:`<p>Radio Colmenar 92.5 FM presenta su nueva página web, pensada para que nos escuches desde cualquier lugar del mundo, en el celular o en la computadora, con la radio y la TV en vivo las 24 horas.</p>
+<h3>Una imagen nueva</h3>
+<p>La web estrena la nueva línea gráfica de la radio: el azul de siempre en degradado, el amarillo miel y un fondo de hexágonos que recuerda a las celdas de un panal. Porque Colmenar es eso: una colmena de gente que escucha, participa y acompaña. El logo también se renueva, ahora en 3D y con animación.</p>
+<h3>La radio no se corta</h3>
+<p>El reproductor queda fijo abajo en todas las páginas. Podés leer las noticias, mirar la programación o pedir tu canción sin que se corte el audio. Y arriba de todo está Colmenar TV en vivo, en pantalla grande, con botón de sonido y pantalla completa.</p>
+<h3>Todo en un solo lugar</h3>
+<ul><li>Qué programa está al aire y qué viene después.</li><li>Las últimas canciones emitidas y el Ranking Colmenar.</li><li>Pedí tu canción o mandá tu saludo por WhatsApp con un toque.</li><li>El clima de Villarrica y La Colmena, actualizado.</li><li>Las noticias de la radio y los medios del Grupo Guairá.</li></ul>
+<h3>También en tu celular, con la app</h3>
+<p>Si preferís escucharnos con la aplicación, está gratis en <a href="https://play.google.com/store/apps/details?id=com.locucionar.radiocolmenar" target="_blank" rel="noopener">Google Play</a> para Android y en <a href="https://apps.apple.com/us/app/radio-colmenar-92-5/id6480077533" target="_blank" rel="noopener">App Store</a> para iPhone.</p>
+<h3>Para los comercios</h3>
+<p>La nueva sección <a href="#publicidad">Publicidad</a> muestra datos reales de la radio: cuántas personas nos escuchan por internet, los picos de audiencia y cuánto tiempo se quedan. Desde ahí cualquier comercio puede pedir su propuesta por WhatsApp.</p>
+<p>Guardá la web en tus favoritos y compartila con quien quieras. ¡Gracias por acompañarnos!</p>` },
+    { id:"pedi-tu-cancion-por-whatsapp", cat:"Comunidad", f:"2026-11-28",
+      t:"Ahora podés pedir tu canción por WhatsApp",
+      res:"Escribinos al 0982 10 50 80: pedidos, saludos y avisos, y te leemos al aire.",
+      cuerpo:`<p>En Colmenar la radio la hacemos con vos. Por eso el WhatsApp de la radio, el <b>0982 10 50 80</b>, está abierto para que pidas tu canción, mandes saludos a tu familia, a tus amigos o a tus compañeros de trabajo, y nos acerques los avisos de tu comunidad.</p>
+<h3>Cómo pedir tu canción</h3>
+<ul><li>Escribí tu nombre y desde dónde nos escuchás.</li><li>Decinos la canción y el artista.</li><li>Sumá el saludo y para quién es.</li></ul>
+<p>Desde la web es todavía más fácil: tocá el botón <b>Pedí tu canción o mandá tu saludo</b> y se abre WhatsApp con el mensaje listo para enviar.</p>
+<p>Si nos escuchás desde lejos, por internet o con la app, contanos desde qué ciudad o qué país. ¡Nos encanta saber hasta dónde llega la señal de Colmenar!</p>` },
+    { id:"musica-paraguaya-en-colmenar", cat:"Música", f:"2026-11-27",
+      t:"Polcas y guaranias: la música paraguaya también suena en Colmenar",
+      res:"Entre cumbias, reggaetón y vallenatos, nuestra música tiene su lugar en la programación.",
+      cuerpo:`<p>En Colmenar la cumbia, el reggaetón y el vallenato comparten la programación con lo nuestro: polcas, guaranias y chamamé que no pueden faltar en ninguna casa paraguaya.</p>
+<p>Clásicos como <i>Recuerdos de Ypacaraí</i> siguen sonando y forman parte del Ranking Colmenar, junto a los éxitos del momento.</p>
+<p>¿Tenés una polca o una guarania que te recuerda a tu familia o a tu pueblo? Pedila por WhatsApp al 0982 10 50 80 y mandá tu saludo. La sumamos a la programación y la dedicamos al aire.</p>` },
+    { id:"colmenar-24-horas", cat:"La radio", f:"2026-11-26",
+      t:"Colmenar, 24 horas de música e información",
+      res:"Por la 92.5 FM, por internet, en la app y en Colmenar TV: todas las formas de escucharnos.",
+      cuerpo:`<p>Radio Colmenar 92.5 FM transmite las 24 horas con música e información para Villarrica, La Colmena y toda la zona, y por internet para los que nos escuchan desde cualquier parte del mundo.</p>
+<h3>Todas las formas de escucharnos</h3>
+<ul><li>En la radio, por la 92.5 FM.</li><li>En la web, con el reproductor en vivo.</li><li>En el celular, con la app gratis para Android y iPhone.</li><li>En Colmenar TV, la transmisión en video desde el estudio.</li></ul>
+<h3>Seguinos en las redes</h3>
+<p>Somos más de 65 mil en <a href="https://www.facebook.com/profile.php?id=100063648177281" target="_blank" rel="noopener">Facebook</a>, donde compartimos las noticias del día. También estamos en <a href="https://www.instagram.com/radiocolmenarfm925/" target="_blank" rel="noopener">Instagram como @radiocolmenarfm925</a>.</p>
+<h3>Parte del Grupo Guairá</h3>
+<p>Colmenar forma parte de los medios del Grupo Guairá, junto a Radio Guairá 840 AM, Nova 94.1 FM y Favorita FM 105.5.</p>` }
   ],
   version: "v1.0 · vista previa"
 };
@@ -1237,7 +1299,7 @@ const IC = {
   youtube:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.7 19 12 19 12 19s6.3 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>'
 };
 const DIAS = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
-const VIEWS = ["inicio","programacion","emitidas","ranking","noticias","publicidad","contacto"];
+const VIEWS = ["inicio","programacion","emitidas","ranking","noticias","nota","publicidad","contacto"];
 const NAV = [["inicio","Inicio"],["en-vivo","En vivo"],["programacion","Programación"],["emitidas","Emitidas"],["ranking","Ranking"],["noticias","Noticias"],["publicidad","Publicidad"],["contacto","Contacto"]];
 const au = $("#au");
 let playing = false, pgDia = 0, toastT = 0;
@@ -1286,7 +1348,7 @@ function renderEstructura() {
   document.documentElement.style.setProperty("--plbg", `url("${TAPA}")`);
   $("#rkHome").innerHTML = CFG.ranking.map((r,i)=>`<article class="rk-i"><div class="rk-cv"><img src="${arte(i)}" alt=""><span class="rk-pos">${i+1}</span></div><h3>${esc(r.t)}</h3><p>${esc(r.a)}</p></article>`).join("");
   $("#rkList").innerHTML = CFG.ranking.map((r,i)=>{ const tr = r.tr>0?`<span class="tr up">▲ ${r.tr}</span>`:r.tr<0?`<span class="tr dn">▼ ${-r.tr}</span>`:`<span class="tr eq0">= igual</span>`; return `<li class="rk-row"><span class="n">${i+1}</span><img src="${arte(i)}" alt=""><div><b>${esc(r.t)}</b><span>${esc(r.a)}</span></div>${tr}</li>`; }).join("");
-  const nw = (n,i) => `<article class="nw-i"><div><small>${esc(n.cat)}</small><h3>${esc(n.t)}</h3><p>${esc(fechaTxt(n.f))}</p></div><img src="${arte(i+2)}" alt=""></article>`;
+  const nw = (n,i) => `<a class="nw-i" href="#nota/${esc(n.id)}"><div><small>${esc(n.cat)}</small><h3>${esc(n.t)}</h3><p>${esc(fechaTxt(n.f))}</p></div><img src="${n.img?esc(n.img):arte(i+2)}" alt=""></a>`;
   $("#nwHome").innerHTML = CFG.noticias.slice(0,4).map(nw).join("");
   $("#nwAll").innerHTML = CFG.noticias.map(nw).join("");
   const c = CFG.comercial;
@@ -1539,12 +1601,31 @@ if ("mediaSession" in navigator) { try { navigator.mediaSession.setActionHandler
 function abrirFull() { $("#full").hidden = false; document.body.style.overflow = "hidden"; }
 function cerrarFull() { $("#full").hidden = true; document.body.style.overflow = ""; if (location.hash === "#en-vivo") history.replaceState(null, "", "#inicio"); }
 const menu = abierto => { $("#drawer").hidden = !abierto; };
+/* nota completa: #nota/<id> */
+const TITULO0 = document.title;
+function renderNota(id) {
+  const L = CFG.noticias, i = L.findIndex(n => n.id === id); if (i < 0) return false;
+  const n = L[i], url = location.href.split("#")[0] + "#nota/" + n.id;
+  const wa = "https://wa.me/?text=" + encodeURIComponent(n.t + " " + url);
+  const otras = L.filter(x => x !== n).slice(0, 3).map(x => `<a class="nt-o" href="#nota/${esc(x.id)}"><small>${esc(x.cat)}</small><b>${esc(x.t)}</b></a>`).join("");
+  $("#nota").innerHTML = `<a class="nt-back" href="#noticias">← Noticias</a>
+   <small class="nt-cat">${esc(n.cat)}</small><h1>${esc(n.t)}</h1>${n.res?`<p class="nt-res">${esc(n.res)}</p>`:""}
+   <div class="nt-meta"><span>${esc(fechaTxt(n.f))} · ${esc(CFG.nombre)}</span><a class="nt-sh" href="${wa}" target="_blank" rel="noopener">Compartir por WhatsApp</a></div>
+   <img class="nt-img" src="${n.img?esc(n.img):arte(i+2)}" alt="">
+   <div class="nt-body">${n.cuerpo || ""}</div>
+   ${otras?`<h2 class="nt-mas">Más notas</h2><div class="nt-otras">${otras}</div>`:""}`;
+  document.title = n.t + " · " + CFG.nombre + " " + CFG.frec;
+  return true;
+}
 function ruta() {
   let h = location.hash.slice(1);
   if (h === "en-vivo") { menu(false); abrirFull(); return; }
-  if (!VIEWS.includes(h)) h = "inicio";
+  let nav = h;
+  if (h.startsWith("nota/")) { if (renderNota(h.slice(5))) { h = "nota"; nav = "noticias"; } else h = "noticias"; }
+  else if (h === "nota" || !VIEWS.includes(h)) h = "inicio";
+  if (h !== "nota") { nav = h; document.title = TITULO0; }
   $$("[data-view]").forEach(v => v.hidden = v.dataset.view !== h);
-  $$("#nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + h));
+  $$("#nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + nav));
   if (h === "programacion") renderProg();
   menu(false); if (!$("#full").hidden) cerrarFull();
   window.scrollTo(0, 0);
