@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<meta name="chrome" content="nointentdetection">
 <title>Radio Colmenar 92.5 FM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -103,6 +105,11 @@ svg{display:block}
 .tv-play svg{width:34px;height:34px;margin-left:4px}
 .tv-fs{position:absolute;right:12px;bottom:12px;z-index:2;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;opacity:.75;transition:opacity .2s}
 .tv-fs:hover,.tv-fs:focus-visible{opacity:1}
+.tv-pip{position:absolute;right:56px;bottom:12px;z-index:2;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;opacity:.75}
+.tv-pip:hover,.tv-pip:focus-visible{opacity:1}
+.tv-pip svg{width:18px;height:18px}
+.tv-pip[hidden]{display:none}
+.tv-snd.on ~ .tv-pip{right:100px}
 .tv-fs svg{width:18px;height:18px}
 .tv:fullscreen{border-radius:0;width:100vw;height:100vh;aspect-ratio:auto}
 .tv:-webkit-full-screen{border-radius:0;width:100vw;height:100vh}
@@ -120,6 +127,7 @@ svg{display:block}
 .tv-ph small{font-size:13px;opacity:.85;padding:0 16px}
 .tv-ph .vivo{position:absolute;top:14px;left:14px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+chrome_annotation{border:0!important;text-decoration:none!important;color:inherit!important;background:none!important;pointer-events:none}
 .onair{display:inline-flex;align-items:center;gap:7px;background:var(--miel);color:#14110a;border-radius:99px;padding:4px 11px 4px 9px;font-size:12px;font-weight:800;white-space:nowrap;text-transform:uppercase;letter-spacing:.02em}
 .eq{display:inline-flex;gap:2px;align-items:end;height:11px}
 .eq b{width:2px;height:100%;background:currentColor;border-radius:1px;transform-origin:bottom;transform:scaleY(.35)}
@@ -690,7 +698,7 @@ a.grp-c:hover{transform:translateY(-3px);color:#14161c}
     <div class="tv" id="tv"></div>
     <div class="panel air" id="airCard">
      <div class="air-a">
-      <div class="air-top"><span class="onair"><i class="eq"><b></b><b></b><b></b><b></b></i>Al aire</span></div>
+      <div class="air-top"><span class="onair"><i class="eq"><b></b><b></b><b></b><b></b></i><span>Al aire</span></span></div>
       <h1 id="nowProg"></h1>
       <p class="now-meta" id="nowMeta"></p>
       <button class="big-play" data-act="play"><span class="pi"></span><span class="lbl">Escuchar en vivo</span></button>
@@ -728,7 +736,6 @@ a.grp-c:hover{transform:translateY(-3px);color:#14161c}
   <div class="band"><div class="wrap">
    <div class="ttl-row"><h2 class="ttl">Noticias</h2><a class="more" href="#noticias">Ver más notas</a></div>
    <div class="nw" id="nwHome"></div>
-   <p class="note">Notas de ejemplo: en la versión final salen solas de las entradas que cargues en WordPress.</p>
   </div></div>
 
   <div class="app band"><div class="wrap">
@@ -741,7 +748,7 @@ a.grp-c:hover{transform:translateY(-3px);color:#14161c}
      <a class="store" id="appIos" data-store="ios" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6a4.3 4.3 0 0 0-3.4-1.8c-1.4-.2-2.8.8-3.5.8s-1.8-.8-3-.8a4.5 4.5 0 0 0-3.8 2.3c-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3a9.6 9.6 0 0 0 1.3-2.6 4 4 0 0 1-2.5-3.6zM14.1 5.6A4 4 0 0 0 15 2.5a4.1 4.1 0 0 0-2.7 1.4 3.8 3.8 0 0 0-1 3 3.4 3.4 0 0 0 2.8-1.3z"/></svg><span><small>Descargalo en</small><b>App Store</b></span></a>
     </div>
    </div>
-   <div class="phone" aria-hidden="true"><div class="ph-in"><img src="logo3d.png" data-lg="1" alt=""><span class="onair"><i class="eq"><b></b><b></b><b></b><b></b></i>Al aire</span><b id="phProg">Música Colmenar</b><span class="s">Villarrica · 92.5 FM</span><span class="ph-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div></div>
+   <div class="phone" aria-hidden="true"><div class="ph-in"><img src="logo3d.png" data-lg="1" alt=""><span class="onair"><i class="eq"><b></b><b></b><b></b><b></b></i><span>Al aire</span></span><b id="phProg">Música Colmenar</b><span class="s">La Colmena · 92.5 FM</span><span class="ph-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div></div>
   </div></div>
   <div class="cta band"><div class="wrap">
    <div><h2>Pedí tu canción o mandá tu saludo</h2><p>Escribinos por WhatsApp y te leemos al aire.</p></div>
@@ -830,7 +837,7 @@ a.grp-c:hover{transform:translateY(-3px);color:#14161c}
 <div class="pl" id="pl">
  <div class="pl-l">
   <button class="pl-cv" data-act="open" aria-label="Abrir reproductor"><span class="pl-wave"></span><span class="pl-wave w2"></span><img id="plCv" alt=""></button>
-  <div><div class="pl-top"><span class="pl-st">Colmenar 92.5 FM</span><span class="onair"><i class="eq"><b></b><b></b><b></b><b></b></i>Al aire</span></div><div class="pl-pg" id="plPg"></div></div>
+  <div><div class="pl-top"><span class="pl-st">Colmenar 92.5 FM</span><span class="onair"><i class="eq"><b></b><b></b><b></b><b></b></i><span>Al aire</span></span></div><div class="pl-pg" id="plPg"></div></div>
  </div>
  <div class="ctl"><button class="pbtn" data-act="play" aria-label="Reproducir"><span class="pi"></span></button></div>
  <div class="pl-r">
@@ -845,7 +852,7 @@ a.grp-c:hover{transform:translateY(-3px);color:#14161c}
  <button class="ib full-x" data-act="close" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
  <div class="full-in">
   <img class="cv" id="fullCv" alt="">
-  <span class="onair"><i class="eq"><b></b><b></b><b></b><b></b></i>Al aire</span>
+  <span class="onair"><i class="eq"><b></b><b></b><b></b><b></b></i><span>Al aire</span></span>
   <h2 id="fullPg"></h2>
   <p>Radio Colmenar · 92.5 FM</p>
   <p id="fullNext"></p>
@@ -1566,7 +1573,7 @@ function armarWA() {
   const a = $("#afSend"); a.href = waLink(txt); a.innerHTML = IC.wa + "<span>Enviar por WhatsApp</span>";
 }
 function tvReal() {
-  $("#tv").innerHTML = `<video id="tvv" muted autoplay playsinline></video><button class="tv-snd" id="tvSnd" data-act="tv-snd"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>Activar sonido</span></button><button class="tv-fs" id="tvFs" data-act="tv-fs" aria-label="Ver la TV en pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button class="tv-play" id="tvPlay" data-act="tv-play" aria-label="Reanudar la TV en vivo" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button><div class="tv-off" id="tvOff" hidden>La transmisión de TV no está disponible en este momento.</div>`;
+  $("#tv").innerHTML = `<video id="tvv" muted autoplay playsinline></video><button class="tv-snd" id="tvSnd" data-act="tv-snd"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>Activar sonido</span></button><button class="tv-fs" id="tvFs" data-act="tv-fs" aria-label="Ver la TV en pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button class="tv-pip" id="tvPip" data-act="tv-pip" aria-label="Ver la TV en ventanita (sigue al salir de la página)" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="12" width="7" height="5" rx="1" fill="currentColor"/></svg></button><button class="tv-play" id="tvPlay" data-act="tv-play" aria-label="Reanudar la TV en vivo" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button><div class="tv-off" id="tvOff" hidden>La transmisión de TV no está disponible en este momento.</div>`;
   const v = $("#tvv"), caida = () => { $("#tvOff").hidden = false; };
   const arrancar = () => { v.play().catch(() => {}); };
   if (v.canPlayType("application/vnd.apple.mpegurl")) { v.src = CFG.tvHls; v.addEventListener("loadedmetadata", arrancar); v.addEventListener("error", caida); }
@@ -1581,6 +1588,7 @@ function tvReal() {
   v.addEventListener("pause", () => { setTimeout(() => { if (v.paused) $("#tvPlay").hidden = false; }, 400); });
   v.addEventListener("webkitendfullscreen", () => setTimeout(tvReanudar, 300));   // iPhone: al cerrar el reproductor propio
   v.addEventListener("dblclick", tvPantalla);
+  if ((document.pictureInPictureEnabled && v.requestPictureInPicture) || (v.webkitSupportsPresentationMode && v.webkitSupportsPresentationMode("picture-in-picture"))) $("#tvPip").hidden = false;
   ["fullscreenchange","webkitfullscreenchange"].forEach(ev => document.addEventListener(ev, () => {
     const on = !!(document.fullscreenElement || document.webkitFullscreenElement), b = $("#tvFs"); if (!b) return;
     b.querySelector("svg").innerHTML = on ? '<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>' : '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>';
@@ -1605,6 +1613,33 @@ function tvPantalla() {
   else if (box.webkitRequestFullscreen) box.webkitRequestFullscreen();
   else if (v && v.webkitEnterFullscreen) v.webkitEnterFullscreen();   // iPhone: pantalla completa del sistema, gira solo
 }
+/* TV en ventanita (picture in picture): sigue viéndose y sonando al salir de la página */
+function tvVentana() {
+  const v = $("#tvv"); if (!v) return;
+  if (v.muted) tvSonido(true);
+  try {
+    if (document.pictureInPictureElement) document.exitPictureInPicture();
+    else if (v.requestPictureInPicture) v.requestPictureInPicture().catch(() => {});
+    else if (v.webkitSetPresentationMode) v.webkitSetPresentationMode(v.webkitPresentationMode === "picture-in-picture" ? "inline" : "picture-in-picture");
+  } catch (e) {}
+}
+/* Los celulares pausan el video al salir del navegador: si la TV estaba con sonido, seguimos con la radio (misma señal) */
+let auListo = false, porSalida = false;
+function prepararRadio() {   // se llama con un toque del usuario, así después la radio puede arrancar sola
+  if (auListo || !CFG.senalReal || !CFG.stream || playing) return;
+  auListo = true;
+  try { au.muted = true; au.src = CFG.stream + "?t=" + Date.now(); au.play().then(() => { if (!playing) { au.pause(); au.removeAttribute("src"); au.load(); } au.muted = false; }).catch(() => { au.muted = false; }); } catch (e) {}
+}
+document.addEventListener("visibilitychange", () => {
+  const v = $("#tvv"); if (!v) return;
+  const ventana = document.pictureInPictureElement || v.webkitPresentationMode === "picture-in-picture";
+  if (document.hidden) {
+    if (!v.paused && !v.muted && !playing && !ventana) { porSalida = true; sonar(); }
+  } else if (porSalida) {
+    porSalida = false; tvReanudar();
+    toast("Seguís escuchando la radio. Tocá el parlante de la TV para volver al sonido del video.");
+  }
+});
 function tvSonido(on) {
   const v = $("#tvv"); if (!v) return; v.muted = !on;
   const b = $("#tvSnd"); if (!b) return;
@@ -1649,6 +1684,7 @@ function sonar() {
   au.src = CFG.stream + (CFG.stream.includes("?") ? "&" : "?") + "t=" + Date.now();
   au.volume = $("#vol").value / 100;
   renderBotones(true);
+  try { if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: ($("#plPg") && $("#plPg").textContent) || CFG.nombre, artist: CFG.nombre + " " + CFG.frec, artwork: [{ src: $("#plCv").src, sizes: "512x512" }] }); } catch (e) {}
   au.play().then(()=>{ playing = true; renderBotones(); }).catch(()=>{ playing = false; renderBotones(); toast("No se pudo conectar con la señal. Probá de nuevo en unos segundos."); });
 }
 au.addEventListener("waiting", ()=> playing && renderBotones(true));
@@ -1703,8 +1739,9 @@ document.addEventListener("click", e => {
   else if (a === "zk-prev") zkMover(-1);
   else if (a === "zk-next") zkMover(1);
   else if (a === "tv-fs") tvPantalla();
+  else if (a === "tv-pip") tvVentana();
   else if (a === "tv-play") { $("#tvPlay").hidden = true; tvReanudar(); }
-  else if (a === "tv-snd") { const v = $("#tvv"); const on = v && v.muted; tvSonido(on); if (on && playing) { parar(); toast("Pausamos la radio para que escuches la TV."); } }
+  else if (a === "tv-snd") { const v = $("#tvv"); const on = v && v.muted; if (on) prepararRadio(); tvSonido(on); if (on && playing) { parar(); toast("Pausamos la radio para que escuches la TV."); } }
   else if (a === "tv") toast("En la web publicada acá se reproduce la TV en vivo del estudio.");
   else if (a === "logo") { logoVariante(b.dataset.v); $$("[data-act=logo]").forEach(x=>x.classList.toggle("on", x===b)); }
   else if (a === "logo-replay") logoPlay($(".lg-3d").hidden ? "flat" : "3d");
