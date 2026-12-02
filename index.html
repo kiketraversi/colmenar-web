@@ -757,7 +757,6 @@ a.grp-c:hover{transform:translateY(-3px);color:#14161c}
   <h2 class="ttl" style="margin-bottom:18px">Programación</h2>
   <div class="chips" id="pgDia" role="tablist" aria-label="Día"></div>
   <ul class="pg" id="pgList"></ul>
-  <p class="note">Grilla de ejemplo.</p>
  </div></div></section>
 
  <section data-view="emitidas" hidden><div class="band"><div class="wrap" style="max-width:760px">
@@ -1221,14 +1220,33 @@ const CFG = {
   whatsapp: "595982105080",
   comercial: { tels: ["+595 981 944 026"], admin: "", mail: "info@radiocolmenar.com.py", direccion: "La Colmena · Paraguay" },
   redes: { instagram: "https://www.instagram.com/radiocolmenarfm925/", facebook: "https://www.facebook.com/profile.php?id=100063648177281", x: "https://twitter.com/colmenar925" },
-  prog: [
-    { dias:[1,2,3,4,5], ini:"06:00", fin:"09:00", nombre:"Despertar Colmenar", con:"", desc:"Noticias, clima y música para arrancar el día." },
-    { dias:[1,2,3,4,5], ini:"09:00", fin:"12:00", nombre:"Mañana de Cumbia", con:"", desc:"Las cumbias que más suenan." },
-    { dias:[1,2,3,4,5], ini:"12:00", fin:"14:00", nombre:"Mediodía Tropical", con:"", desc:"Saludos y pedidos por WhatsApp." },
-    { dias:[1,2,3,4,5], ini:"14:00", fin:"18:00", nombre:"Tarde Urbana", con:"", desc:"Reggaeton y lo nuevo del género urbano." },
-    { dias:[1,2,3,4,5], ini:"18:00", fin:"21:00", nombre:"Vallenato y Más", con:"", desc:"Vallenatos de siempre y estrenos." },
-    { dias:[6], ini:"08:00", fin:"12:00", nombre:"Sábado Bailable", con:"", desc:"Enganchados para el fin de semana." },
-    { dias:[0], ini:"08:00", fin:"12:00", nombre:"Domingo Paraguayo", con:"", desc:"Polcas, guaranias y chamamé." }
+  prog: [   // programación real (dic. 2026); "Música Variada" de la madrugada sigue desde la noche anterior
+    { dias:[1,2,3,4,5], ini:"00:00", fin:"03:00", nombre:"Música Variada", con:"", desc:"" },
+    { dias:[1,2,3,4,5], ini:"03:00", fin:"05:00", nombre:"Alborada Paraguaya", con:"", desc:"" },
+    { dias:[1,2,3,4,5], ini:"05:00", fin:"07:00", nombre:"Amanecer Folclórico", con:"", desc:"" },
+    { dias:[1,2,3,4,5], ini:"07:00", fin:"10:00", nombre:"La Mañana", con:"", desc:"" },
+    { dias:[1,2,3,4,5], ini:"10:00", fin:"12:00", nombre:"La Hora de la Diversión", con:"", desc:"" },
+    { dias:[1,2,3,4,5], ini:"12:00", fin:"12:30", nombre:"Resumen de Noticias", con:"", desc:"" },
+    { dias:[1,2,3,4,5], ini:"12:30", fin:"14:00", nombre:"El Showman", con:"", desc:"" },
+    { dias:[1,2,3,4,5], ini:"14:00", fin:"18:00", nombre:"Camino al 2027", con:"", desc:"" },
+    { dias:[1,2,3,4,5], ini:"18:00", fin:"19:00", nombre:"Terruño Folclórico", con:"", desc:"" },
+    { dias:[1,2,3,4,5], ini:"19:00", fin:"20:00", nombre:"A Pura Banda", con:"", desc:"" },
+    { dias:[1,2,3,4,5], ini:"20:00", fin:"22:00", nombre:"Fiebre Tropical", con:"", desc:"" },
+    { dias:[1,2,3,4,5], ini:"22:00", fin:"24:00", nombre:"Música Variada", con:"", desc:"" },
+    { dias:[6], ini:"00:00", fin:"06:00", nombre:"Música Variada", con:"", desc:"" },
+    { dias:[6], ini:"06:00", fin:"08:00", nombre:"Despertando con la Radio", con:"", desc:"" },
+    { dias:[6], ini:"08:00", fin:"10:00", nombre:"La Mañana", con:"", desc:"" },
+    { dias:[6], ini:"10:00", fin:"12:00", nombre:"La Hora de la Diversión", con:"", desc:"" },
+    { dias:[6], ini:"12:00", fin:"16:00", nombre:"Radio Show", con:"", desc:"" },
+    { dias:[6], ini:"16:00", fin:"18:00", nombre:"Conexión 92", con:"", desc:"" },
+    { dias:[6], ini:"18:00", fin:"19:00", nombre:"Retro Hits", con:"", desc:"" },
+    { dias:[6], ini:"19:00", fin:"24:00", nombre:"Música Variada", con:"", desc:"" },
+    { dias:[0], ini:"00:00", fin:"05:00", nombre:"Música Variada", con:"", desc:"" },
+    { dias:[0], ini:"05:00", fin:"08:00", nombre:"Estampas Folclóricas", con:"", desc:"" },
+    { dias:[0], ini:"08:00", fin:"09:00", nombre:"Cuerpo Funcional", con:"", desc:"" },
+    { dias:[0], ini:"09:00", fin:"11:00", nombre:"Domingo Diferente", con:"", desc:"" },
+    { dias:[0], ini:"11:00", fin:"13:00", nombre:"MDC en la Radio", con:"", desc:"" },
+    { dias:[0], ini:"13:00", fin:"24:00", nombre:"Música Variada", con:"", desc:"" }
   ],
   ranking: [
     { t:"Provenza", a:"Karol G", tr:0 }, { t:"Nunca es suficiente", a:"Los Ángeles Azules ft. Natalia Lafourcade", tr:2 },
@@ -1262,6 +1280,8 @@ const CFG = {
       t:"Polcas y guaranias: la música paraguaya también suena en Colmenar",
       res:"Entre cumbias, reggaetón y vallenatos, nuestra música tiene su lugar en la programación.",
       cuerpo:`<p>En Colmenar la cumbia, el reggaetón y el vallenato comparten la programación con lo nuestro: polcas, guaranias y chamamé que no pueden faltar en ninguna casa paraguaya.</p>
+<h3>Los programas de música paraguaya</h3>
+<ul><li><b>Alborada Paraguaya</b>: de lunes a viernes, de 3:00 a 5:00.</li><li><b>Amanecer Folclórico</b>: de lunes a viernes, de 5:00 a 7:00.</li><li><b>Terruño Folclórico</b>: de lunes a viernes, de 18:00 a 19:00.</li><li><b>Estampas Folclóricas</b>: los domingos, de 5:00 a 8:00.</li></ul>
 <p>Clásicos como <i>Recuerdos de Ypacaraí</i> siguen sonando y forman parte del Ranking Colmenar, junto a los éxitos del momento.</p>
 <p>¿Tenés una polca o una guarania que te recuerda a tu familia o a tu pueblo? Pedila por WhatsApp al 0982 10 50 80 y mandá tu saludo. La sumamos a la programación y la dedicamos al aire.</p>` },
     { id:"colmenar-24-horas", cat:"La radio", f:"2026-11-26",
