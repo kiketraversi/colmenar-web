@@ -1640,17 +1640,19 @@ function tvVentana() {
   } catch (e) {}
 }
 /* Los celulares pausan el video al salir del navegador: si la TV estaba con sonido, seguimos con la radio (misma señal) */
-let auListo = false, porSalida = false;
-function prepararRadio() {   // se llama con un toque del usuario, así después la radio puede arrancar sola
-  if (auListo || !CFG.senalReal || !CFG.stream || playing) return;
-  auListo = true;
-  try { au.muted = true; au.src = CFG.stream + "?t=" + Date.now(); au.play().then(() => { if (!playing) { au.pause(); au.removeAttribute("src"); au.load(); } au.muted = false; }).catch(() => { au.muted = false; }); } catch (e) {}
+let auListo = false, porSalida = false, preparando = false;
+const esCelu = () => matchMedia("(pointer: coarse)").matches;
+function prepararRadio() {   // solo en celular: con el toque del usuario se "habilita" la radio en silencio, así después puede arrancar sola
+  if (auListo || !esCelu() || !CFG.senalReal || !CFG.stream || playing) return;
+  auListo = true; preparando = true; au.muted = true;
+  const fin = () => { au.pause(); au.removeAttribute("src"); au.load(); au.muted = false; preparando = false; };
+  try { au.src = CFG.stream + "?t=" + Date.now(); const p = au.play(); if (p) p.then(fin).catch(fin); else fin(); } catch (e) { fin(); }
 }
 document.addEventListener("visibilitychange", () => {
   const v = $("#tvv"); if (!v) return;
   const ventana = document.pictureInPictureElement || v.webkitPresentationMode === "picture-in-picture";
   if (document.hidden) {
-    if (!v.paused && !v.muted && !playing && !ventana) { porSalida = true; sonar(); }
+    if (esCelu() && !v.paused && !v.muted && !playing && !ventana) { porSalida = true; sonar(); }
   } else if (porSalida) {
     porSalida = false; tvReanudar();
     toast("Seguís escuchando la radio. Tocá el parlante de la TV para volver al sonido del video.");
@@ -1703,9 +1705,9 @@ function sonar() {
   try { if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: ($("#plPg") && $("#plPg").textContent) || CFG.nombre, artist: CFG.nombre + " " + CFG.frec, artwork: [{ src: $("#plCv").src, sizes: "512x512" }] }); } catch (e) {}
   au.play().then(()=>{ playing = true; renderBotones(); }).catch(()=>{ playing = false; renderBotones(); toast("No se pudo conectar con la señal. Probá de nuevo en unos segundos."); });
 }
-au.addEventListener("waiting", ()=> playing && renderBotones(true));
-au.addEventListener("playing", ()=>{ playing = true; renderBotones(); });
-au.addEventListener("error", ()=>{ if (playing) { playing = false; renderBotones(); toast("Se cortó la señal. Tocá play para reconectar."); } });
+au.addEventListener("waiting", ()=> playing && !preparando && renderBotones(true));
+au.addEventListener("playing", ()=>{ if (preparando) return; playing = true; renderBotones(); });
+au.addEventListener("error", ()=>{ if (preparando) return; if (playing) { playing = false; renderBotones(); toast("Se cortó la señal. Tocá play para reconectar."); } });
 $("#vol").addEventListener("input", e => { au.volume = e.target.value / 100; au.muted = false; try { localStorage.setItem("colmenar_vol", e.target.value); } catch (x) {} renderBotones(); });
 if ("mediaSession" in navigator) { try { navigator.mediaSession.setActionHandler("play", sonar); navigator.mediaSession.setActionHandler("pause", parar); } catch (e) {} }
 
