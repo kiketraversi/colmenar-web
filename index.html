@@ -82,6 +82,12 @@ svg{display:block}
 .air{width:100%;margin:18px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
 .air-a{padding-right:26px}
 .air-b{padding-left:26px;border-left:1px solid var(--line)}
+.air.solo{display:flex;align-items:center;justify-content:space-between;gap:18px 28px;flex-wrap:wrap}
+.air.solo .air-b,.air.solo .sn-l,.air.solo .sn{display:none}
+.air.solo .air-a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 28px;width:100%}
+.air.solo .air-top,.air.solo h1,.air.solo .now-meta{grid-column:1}
+.air.solo .big-play{grid-column:2;grid-row:1/span 3;margin:0}
+@media(max-width:700px){.air.solo .air-a{grid-template-columns:minmax(0,1fr)}.air.solo .big-play{grid-column:1;grid-row:auto;margin-top:12px;justify-self:start}}
 .air-b .lbl-s:first-child,.air-a .lbl-s:first-child{margin-top:0}
 .tv-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
 .air-b .lbl-s{margin-top:0}
@@ -277,7 +283,7 @@ a.nw-i:hover h3{color:var(--miel)}
 .nt-back{display:inline-block;margin-bottom:18px;color:var(--mut);font-weight:700;font-size:14px;text-decoration:none}
 .nt-back:hover{color:var(--miel)}
 .nt-cat{display:block;color:var(--miel);font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:13px}
-.nota h1{max-width:none;margin:6px 0 10px;font-size:clamp(26px,4.2vw,40px);line-height:1.12;font-stretch:112%;font-weight:800;text-wrap:balance}
+.nota h1{max-width:none;margin:6px 0 10px;font-size:clamp(26px,4.2vw,40px);line-height:1.12;font-stretch:112%;font-weight:800;text-wrap:pretty}
 .nt-res{margin:0 0 14px;font-size:clamp(16px,2vw,19px);color:var(--mut);line-height:1.45}
 .nt-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
 .nt-sh{color:#14110a;background:var(--miel);font-weight:800;font-size:12px;text-transform:uppercase;padding:8px 14px;border-radius:99px;text-decoration:none;white-space:nowrap}
@@ -682,13 +688,13 @@ a.grp-c:hover{transform:translateY(-3px);color:#14161c}
    <div class="wrap wrap-tv">
     <div class="tv-h"><h2>Colmenar TV</h2><span class="vivo">En vivo</span></div>
     <div class="tv" id="tv"></div>
-    <div class="panel air">
+    <div class="panel air" id="airCard">
      <div class="air-a">
       <div class="air-top"><span class="onair"><i class="eq"><b></b><b></b><b></b><b></b></i>Al aire</span></div>
       <h1 id="nowProg"></h1>
       <p class="now-meta" id="nowMeta"></p>
       <button class="big-play" data-act="play"><span class="pi"></span><span class="lbl">Escuchar en vivo</span></button>
-      <p class="lbl-s">Sonando ahora</p>
+      <p class="lbl-s sn-l">Sonando ahora</p>
       <div class="sn"><img id="snCv" alt=""><div><b id="snT"></b><span id="snA"></span></div></div>
      </div>
      <div class="air-b">
@@ -714,7 +720,7 @@ a.grp-c:hover{transform:translateY(-3px);color:#14161c}
   </div></div>
 
   <div class="band" style="padding-top:0"><div class="wrap">
-   <div class="ttl-row"><h2 class="ttl">Ranking Colmenar</h2>
+   <div class="ttl-row"><h2 class="ttl" id="rkTtl1">Ranking Colmenar</h2>
     <div class="arrows"><button class="ib" data-act="rk-prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button><button class="ib" data-act="rk-next" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button><a class="more" href="#ranking">Ver todos</a></div></div>
    <div class="rk" id="rkHome"></div>
   </div></div>
@@ -768,9 +774,9 @@ a.grp-c:hover{transform:translateY(-3px);color:#14161c}
  </div></div></section>
 
  <section data-view="ranking" hidden><div class="band"><div class="wrap">
-  <h2 class="ttl" style="margin-bottom:18px">Ranking Colmenar</h2>
+  <h2 class="ttl" style="margin-bottom:18px" id="rkTtl2">Ranking Colmenar</h2>
   <ol class="rk-list" id="rkList"></ol>
-  <p class="note">Ranking de ejemplo.</p>
+  <p class="note" id="rkNote"></p>
  </div></div></section>
 
  <section data-view="noticias" hidden><div class="band"><div class="wrap">
@@ -1249,13 +1255,16 @@ const CFG = {
     { dias:[0], ini:"11:00", fin:"13:00", nombre:"MDC en la Radio", con:"", desc:"" },
     { dias:[0], ini:"13:00", fin:"24:00", nombre:"Música Variada", con:"", desc:"" }
   ],
-  ranking: [
-    { t:"Provenza", a:"Karol G", tr:0 }, { t:"Nunca es suficiente", a:"Los Ángeles Azules ft. Natalia Lafourcade", tr:2 },
-    { t:"La gota fría", a:"Carlos Vives", tr:-1 }, { t:"Me porto bonito", a:"Bad Bunny & Chencho Corleone", tr:1 },
-    { t:"Monotonía", a:"Shakira & Ozuna", tr:-2 }, { t:"Recuerdos de Ypacaraí", a:"Clásico paraguayo", tr:3 },
-    { t:"Hawái", a:"Maluma", tr:0 }, { t:"La bachata", a:"Manuel Turizo", tr:-1 },
-    { t:"Tusa", a:"Karol G & Nicki Minaj", tr:1 }, { t:"Si antes te hubiera conocido", a:"Karol G", tr:-3 }
+  rankingTitulo: "Lo más escuchado en Paraguay",
+  rankingNota: "Top 10 de Spotify Paraguay de la semana, sin los temas que no van con el estilo de la radio. Se actualiza solo.",
+  ranking: [   // en el tema se arma solo desde Spotify Paraguay (kworb.net) y se puede filtrar en Ajustes > Web Colmenar
+    { t:"BbY WOW", a:"Karol G ft. Judeline, rusowsky", tr:0 }, { t:"Vuelve", a:"Anuel AA", tr:1 },
+    { t:"Cuando No Era Cantante RMX", a:"El Bogueto ft. Anuel AA, Fuerza Regida, Yung Beef", tr:-1 }, { t:"Amanece", a:"Anuel AA ft. Haze", tr:13 },
+    { t:"Hasta Mañana", a:"Los Grey's", tr:-1 }, { t:"Dime Tú", a:"La Penúltima", tr:-3 },
+    { t:"De Lejitos (Remix)", a:"Jay Wheeler ft. Omar Courtz", tr:-2 }, { t:"Me Rehúso", a:"Danny Ocean", tr:-2 },
+    { t:"KOKO", a:"Omar Courtz", tr:-2 }, { t:"Luces de Colores", a:"Omar Courtz", tr:-1 }
   ],
+  emitidas: false,   // "Últimas emitidas" oculta hasta que Dinesat mande los nombres de las canciones
   noticias: [   // cuerpo en HTML simple: <p>, <h3>, <ul><li>, <a>
     { id:"camino-al-2027-ya-esta-al-aire", cat:"Programas", f:"2026-12-02",
       t:"Camino al 2027 ya está al aire",
@@ -1335,8 +1344,18 @@ const IC = {
   youtube:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.7 19 12 19 12 19s6.3 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>'
 };
 const DIAS = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
-const VIEWS = ["inicio","programacion","emitidas","ranking","noticias","nota","publicidad","contacto"];
+/* ===== datos que inyecta el tema de WordPress ===== */
+const WP = window.COLMENAR_WP || null;
+if (WP) {
+  CFG.senalReal = true; CFG.vistaPrevia = false;
+  if (Array.isArray(WP.noticias)) CFG.noticias = WP.noticias;
+  if (Array.isArray(WP.ranking) && WP.ranking.length >= 5) CFG.ranking = WP.ranking;
+  if (Array.isArray(WP.zaik) && WP.zaik.length >= 4) { CFG.zaik.productos = WP.zaik; CFG.zaik.vivo = true; }
+  if (WP.stats) CFG.statsUrl = WP.stats;
+}
+const VIEWS = ["inicio","programacion","emitidas","ranking","noticias","nota","publicidad","contacto"].filter(v => v !== "emitidas" || CFG.emitidas);
 const NAV = [["inicio","Inicio"],["en-vivo","En vivo"],["programacion","Programación"],["emitidas","Emitidas"],["ranking","Ranking"],["noticias","Noticias"],["publicidad","Publicidad"],["contacto","Contacto"]];
+if (!CFG.emitidas) NAV.splice(NAV.findIndex(x => x[0] === "emitidas"), 1);
 const au = $("#au");
 let playing = false, pgDia = 0, toastT = 0;
 try { const v = localStorage.getItem("colmenar_vol"); if (v !== null) $("#vol").value = v; } catch (e) {}
@@ -1382,8 +1401,11 @@ function renderEstructura() {
     if (u) a.href = u; else if (CFG.vistaPrevia) { a.href = "#inicio"; a.removeAttribute("target"); a.dataset.act = "store"; } else a.hidden = true; });
   $("#plCv").src = EMBLEMA; $("#fullCv").src = TAPA;
   document.documentElement.style.setProperty("--plbg", `url("${TAPA}")`);
-  $("#rkHome").innerHTML = CFG.ranking.map((r,i)=>`<article class="rk-i"><div class="rk-cv"><img src="${arte(i)}" alt=""><span class="rk-pos">${i+1}</span></div><h3>${esc(r.t)}</h3><p>${esc(r.a)}</p></article>`).join("");
-  $("#rkList").innerHTML = CFG.ranking.map((r,i)=>{ const tr = r.tr>0?`<span class="tr up">▲ ${r.tr}</span>`:r.tr<0?`<span class="tr dn">▼ ${-r.tr}</span>`:`<span class="tr eq0">= igual</span>`; return `<li class="rk-row"><span class="n">${i+1}</span><img src="${arte(i)}" alt=""><div><b>${esc(r.t)}</b><span>${esc(r.a)}</span></div>${tr}</li>`; }).join("");
+  $("#rkTtl1").textContent = $("#rkTtl2").textContent = CFG.rankingTitulo || "Ranking Colmenar"; $("#rkNote").textContent = CFG.rankingNota || "";
+  const rkCv = (r,i) => r.img ? esc(r.img) : arte(i);
+  $("#rkHome").innerHTML = CFG.ranking.map((r,i)=>`<article class="rk-i"><div class="rk-cv"><img src="${rkCv(r,i)}" data-i="${i}" alt="" loading="lazy"><span class="rk-pos">${i+1}</span></div><h3>${esc(r.t)}</h3><p>${esc(r.a)}</p></article>`).join("");
+  $("#rkList").innerHTML = CFG.ranking.map((r,i)=>{ const tr = r.tr==="new"?`<span class="tr up">Nuevo</span>`:r.tr>0?`<span class="tr up">▲ Sube</span>`:r.tr<0?`<span class="tr dn">▼ Baja</span>`:`<span class="tr eq0">= Igual</span>`; return `<li class="rk-row"><span class="n">${i+1}</span><img src="${rkCv(r,i)}" data-i="${i}" alt="" loading="lazy"><div><b>${esc(r.t)}</b><span>${esc(r.a)}</span></div>${tr}</li>`; }).join("");
+  $$(".rk-cv img, .rk-row img").forEach(im => im.addEventListener("error", () => { im.src = arte(+im.dataset.i); }, { once: true }));
   const nw = (n,i) => `<a class="nw-i" href="#nota/${esc(n.id)}"><div><small>${esc(n.cat)}</small><h3>${esc(n.t)}</h3><p>${esc(fechaTxt(n.f))}</p></div><img src="${n.img?esc(n.img):arte(i+2)}" alt=""></a>`;
   $("#nwHome").innerHTML = CFG.noticias.slice(0,4).map(nw).join("");
   $("#nwAll").innerHTML = CFG.noticias.map(nw).join("");
@@ -1435,7 +1457,8 @@ function demoTick() { const x = DEMO[demoI++ % DEMO.length]; hist.unshift({ canc
 const idx = s => [...s].reduce((a,c)=>a+c.charCodeAt(0),0);
 const portada = x => (!CFG.vistaPrevia && x.portada) ? x.portada : arte(idx(x.cancion));
 async function cargarEmitidas() {
-  if (CFG.historial && !CFG.vistaPrevia) {
+  if (!CFG.emitidas) hist = [];
+  else if (CFG.historial && !CFG.vistaPrevia) {
     try { const l = await (await fetch(CFG.historial, { cache: "no-store" })).json(); hist = (Array.isArray(l) ? l : []).filter(esCancion).slice(0,10); }
     catch (e) { /* si falla, queda lo último que se mostró */ }
   } else if (CFG.senalReal) { hist = []; }   // con la señal real no se inventan canciones
@@ -1606,7 +1629,7 @@ async function datosEnVivo() {
       renderPublicidad();
     }
   } catch (e) {}
-  try {
+  if (!CFG.zaik.vivo && !WP) try {
     const l = await (await fetch(CFG.zaik.api)).json();
     const ps = (Array.isArray(l) ? l : []).filter(p => p.is_in_stock !== false && p.images && p.images[0]).slice(0, 8);
     if (ps.length >= 4) { CFG.zaik.productos = ps.map(p => ({ n: titulo(p.name), p: +p.prices.price, url: p.permalink, img: p.images[0].thumbnail || p.images[0].src })); CFG.zaik.vivo = true; renderZaik(); }
@@ -1638,10 +1661,10 @@ function abrirFull() { $("#full").hidden = false; document.body.style.overflow =
 function cerrarFull() { $("#full").hidden = true; document.body.style.overflow = ""; if (location.hash === "#en-vivo") history.replaceState(null, "", "#inicio"); }
 const menu = abierto => { $("#drawer").hidden = !abierto; };
 /* nota completa: #nota/<id> */
-const TITULO0 = document.title;
+const TITULO0 = (WP && WP.titulo) || document.title;
 function renderNota(id) {
   const L = CFG.noticias, i = L.findIndex(n => n.id === id); if (i < 0) return false;
-  const n = L[i], url = location.href.split("#")[0] + "#nota/" + n.id;
+  const n = L[i], url = n.url || (location.href.split("#")[0] + "#nota/" + n.id);
   const wa = "https://wa.me/?text=" + encodeURIComponent(n.t + " " + url);
   const otras = L.filter(x => x !== n).slice(0, 3).map(x => `<a class="nt-o" href="#nota/${esc(x.id)}"><small>${esc(x.cat)}</small><b>${esc(x.t)}</b></a>`).join("");
   $("#nota").innerHTML = `<a class="nt-back" href="#noticias">← Noticias</a>
@@ -1719,6 +1742,8 @@ $("#adForm").addEventListener("submit", e => e.preventDefault());
 { const r = $("#zkRow"); ["mouseenter","focusin","touchstart"].forEach(ev=>r.addEventListener(ev,()=>zkPausa=true,{passive:true})); ["mouseleave","focusout"].forEach(ev=>r.addEventListener(ev,()=>zkPausa=false));
   r.addEventListener("keydown", e => { if (e.key === "ArrowRight") zkMover(1); if (e.key === "ArrowLeft") zkMover(-1); });
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => { if (!zkPausa && !document.hidden && $("[data-view=inicio]") && !$("[data-view=inicio]").hidden) zkMover(1); }, 3200); }
+if (!CFG.emitidas) $("#airCard").classList.add("solo");
+if (WP && WP.inicial && !location.hash) history.replaceState(null, "", "#" + WP.inicial);
 try { pgDia = ahora().d; renderEstructura(); try { logoVariante("3d"); } catch (e) {} renderClima(); renderPublicidad(); renderZaik(); renderTV(); renderAhora(); cargarEmitidas(); ruta(); datosEnVivo(); }
 catch (err) { document.body.insertAdjacentHTML("afterbegin", `<p style="background:#c0392b;color:#fff;padding:12px;margin:0">Error al cargar la página: ${esc(err.message)}</p>`); }
 setInterval(() => { try { renderAhora(); if (!$("[data-view=programacion]").hidden) renderProg(); } catch (e) {} }, 60000);
