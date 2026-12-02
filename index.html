@@ -86,6 +86,21 @@ svg{display:block}
 .air-b{padding-left:26px;border-left:1px solid var(--line)}
 .air.solo{display:flex;align-items:center;justify-content:space-between;gap:18px 28px;flex-wrap:wrap}
 .air.solo .air-b,.air.solo .sn-l,.air.solo .sn{display:none}
+.air-ver{display:none;color:var(--miel);font-weight:700;font-size:14px;text-decoration:none}
+@media(min-width:1000px){
+ .wrap-tv{display:grid;grid-template-columns:auto minmax(280px,360px);justify-content:center;column-gap:24px;align-items:start}
+ .wrap-tv .tv-h{grid-column:1;grid-row:1}
+ .hero.band{padding-top:18px}
+ .wrap-tv .tv-h{margin-bottom:8px}
+ .wrap-tv .tv-h h2{font-size:22px}
+ .wrap-tv .tv{grid-column:1;grid-row:2;width:clamp(560px,calc((100svh - 372px) * 16 / 9),calc(100vw - 440px))}
+ .wrap-tv .air.solo{grid-column:2;grid-row:2;margin:0;align-self:stretch;flex-direction:column;align-items:stretch;justify-content:center;padding:28px 26px}
+ .wrap-tv .air.solo .air-a{grid-template-columns:minmax(0,1fr);gap:10px}
+ .wrap-tv .air.solo .air-top,.wrap-tv .air.solo h1,.wrap-tv .air.solo .now-meta{grid-column:1}
+ .wrap-tv .air.solo h1{font-size:clamp(24px,2.2vw,32px)}
+ .wrap-tv .air.solo .big-play{grid-column:1;grid-row:auto;justify-self:start;margin-top:10px}
+ .wrap-tv .air.solo .air-ver{display:inline-block;margin-top:14px}
+}
 .air.solo .air-a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 28px;width:100%}
 .air.solo .air-top,.air.solo h1,.air.solo .now-meta{grid-column:1}
 .air.solo .big-play{grid-column:2;grid-row:1/span 3;margin:0}
@@ -702,6 +717,7 @@ a.grp-c:hover{transform:translateY(-3px);color:#14161c}
       <h1 id="nowProg"></h1>
       <p class="now-meta" id="nowMeta"></p>
       <button class="big-play" data-act="play"><span class="pi"></span><span class="lbl">Escuchar en vivo</span></button>
+      <a class="air-ver" href="#programacion">Ver toda la programación →</a>
       <p class="lbl-s sn-l">Sonando ahora</p>
       <div class="sn"><img id="snCv" alt=""><div><b id="snT"></b><span id="snA"></span></div></div>
      </div>
@@ -1238,8 +1254,7 @@ const CFG = {
     { dias:[1,2,3,4,5], ini:"00:00", fin:"03:00", nombre:"Música Variada", con:"", desc:"" },
     { dias:[1,2,3,4,5], ini:"03:00", fin:"05:00", nombre:"Alborada Paraguaya", con:"", desc:"" },
     { dias:[1,2,3,4,5], ini:"05:00", fin:"07:00", nombre:"Amanecer Folclórico", con:"", desc:"" },
-    { dias:[1,2,3,4,5], ini:"07:00", fin:"08:00", nombre:"La Mañana", con:"", desc:"" },
-    { dias:[1,2,3,4,5], ini:"08:00", fin:"10:00", nombre:"La Mañana del Grupo Guairá", con:"", desc:"" },
+    { dias:[1,2,3,4,5], ini:"07:00", fin:"10:00", nombre:"La Mañana del Grupo Guairá", con:"", desc:"" },
     { dias:[1,2,3,4,5], ini:"10:00", fin:"12:00", nombre:"La Hora de la Diversión", con:"", desc:"" },
     { dias:[1,2,3,4,5], ini:"12:00", fin:"12:30", nombre:"Resumen de Noticias", con:"", desc:"" },
     { dias:[1,2,3,4,5], ini:"12:30", fin:"14:00", nombre:"El Showman", con:"", desc:"" },
@@ -1286,7 +1301,7 @@ const CFG = {
       res:"Folclore al amanecer, diversión, noticias, banda y tropical: así suena la radio toda la semana.",
       cuerpo:`<p>Radio Colmenar 92.5 FM te acompaña las 24 horas con una programación para cada momento del día. Estos son los programas de la semana.</p>
 <h3>De lunes a viernes</h3>
-<ul><li><b>3:00</b> Alborada Paraguaya</li><li><b>5:00</b> Amanecer Folclórico</li><li><b>7:00</b> La Mañana</li><li><b>8:00</b> La Mañana del Grupo Guairá</li><li><b>10:00</b> La Hora de la Diversión</li><li><b>12:00</b> Resumen de Noticias</li><li><b>12:30</b> El Showman</li><li><b>14:00</b> Camino al 2027</li><li><b>18:00</b> Terruño Folclórico</li><li><b>19:00</b> A Pura Banda</li><li><b>20:00</b> Fiebre Tropical</li><li><b>22:00</b> Música Maestro</li><li><b>0:00</b> Música Variada</li></ul>
+<ul><li><b>3:00</b> Alborada Paraguaya</li><li><b>5:00</b> Amanecer Folclórico</li><li><b>7:00</b> La Mañana del Grupo Guairá</li><li><b>10:00</b> La Hora de la Diversión</li><li><b>12:00</b> Resumen de Noticias</li><li><b>12:30</b> El Showman</li><li><b>14:00</b> Camino al 2027</li><li><b>18:00</b> Terruño Folclórico</li><li><b>19:00</b> A Pura Banda</li><li><b>20:00</b> Fiebre Tropical</li><li><b>22:00</b> Música Maestro</li><li><b>0:00</b> Música Variada</li></ul>
 <h3>Sábados</h3>
 <ul><li><b>6:00</b> Despertando con la Radio</li><li><b>8:00</b> La Mañana del Grupo Guairá</li><li><b>10:00</b> La Hora de la Diversión</li><li><b>12:00</b> Radio Show</li><li><b>16:00</b> Conexión 92</li><li><b>18:00</b> Retro Hits</li><li><b>19:00</b> Música Variada</li></ul>
 <h3>Domingos</h3>
